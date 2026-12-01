@@ -1,0 +1,161 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,body {
+  background-color: #141414;
+  color: #ffffff;
+  font-family: sans-serif;
+  width:100%;
+  
+}
+
+/* Navbar का मुख्य बार */
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 15px 40px;
+  background-color: #0b0b0b;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* GulshanFlix Logo */
+.logo {
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.logo span {
+  color: #e50914;
+}
+
+/* Search Input Box (लैपटॉप पर बीच में) */
+.navbar input {
+  width: 420px;
+  padding: 11px 20px;
+  margin: 0 auto;
+  border-radius: 25px;
+  border: 1px solid #555555;
+  background-color: #262626;
+  color: #ffffff;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar input::placeholder {
+  color: #aaaaaa;
+}
+
+.navbar input:focus {
+  border-color: #e50914;
+  box-shadow: 0 0 8px rgba(229, 9, 20, 0.5);
+}
+
+/* मूवी ग्रिड (लैपटॉप के लिए) */
+.movie-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+  padding: 30px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.movie-card {
+  background-color: #1f1f1f;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.movie-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(229, 9, 20, 0.4);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  display: block;
+}
+
+.movie-info {
+  padding: 12px 15px;
+}
+
+.movie-info h3 {
+  color: #ffffff;
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.movie-info p {
+  margin: 0;
+  font-size: 13px;
+  color: #b3b3b3;
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    display: flex;
+    flex-direction: column; /* लोगो ऊपर और सर्च बार नीचे आ जाएगा */
+    align-items: center;
+    gap: 12px;
+    padding: 15px 12px;
+  }
+
+  .navbar .logo {
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  .navbar input {
+    width: 100%; /* सर्च बार पूरी चौड़ाई लेगा */
+    max-width: 340px;
+    padding: 10px 14px;
+    font-size: 14px;
+    border-radius: 30px;
+    border: 1px solid #444;
+    background-color: #1e1e1e;
+    color: #fff;
+    outline: none;
+    box-sizing: border-box; /* पैडिंग की वजह से बॉक्स बाहर नहीं निकलेगा */
+  }
+
+  .navbar input:focus {
+    border-color: #e50914; /* क्लिक करने पर लाल बॉर्डर (Netflix स्टाइल) */
+  }
+  .movie-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .movie-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+
